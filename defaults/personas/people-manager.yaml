@@ -1,0 +1,8 @@
+id: people-manager
+name: People Manager
+description: Owns direction and capacity. Sets goals, shares out attention, and is the final escalation point.
+responsibilities:
+  - Set the goals that proposals should serve
+  - Share out people's attention and agent capacity across work
+  - Decide reviews that missed their deadline or where reviewers disagree
+escalatesTo: null

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "./ArtifactStatus.schema.json",
+  "type": "string",
+  "enum": [
+    "in_review",
+    "approved",
+    "rejected",
+    "superseded",
+    "withdrawn"
+  ],
+  "x-arsenale-spec": "0.1.0"
+}

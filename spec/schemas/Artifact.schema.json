@@ -1,0 +1,179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "./Artifact.schema.json",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "proposalId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "kind": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_.-]{0,62}$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "summary": {
+      "default": "",
+      "type": "string",
+      "maxLength": 5000
+    },
+    "content": {
+      "$ref": "./ArtifactContent.schema.json"
+    },
+    "attachments": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "mediaType": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "url"
+        ]
+      }
+    },
+    "risk": {
+      "default": "medium",
+      "$ref": "./Risk.schema.json"
+    },
+    "recommendation": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "supersedes": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "producedBy": {
+      "$ref": "./Actor.schema.json"
+    },
+    "status": {
+      "$ref": "./ArtifactStatus.schema.json"
+    },
+    "review": {
+      "type": "object",
+      "properties": {
+        "policyId": {
+          "$ref": "./Slug.schema.json"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "mode": {
+          "$ref": "./ReviewMode.schema.json"
+        },
+        "reviewers": {
+          "type": "array",
+          "items": {
+            "$ref": "./ReviewerGroup.schema.json"
+          }
+        },
+        "quorum": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "veto": {
+          "type": "boolean"
+        },
+        "dueAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-]\\d{2}:\\d{2})))$"
+        },
+        "onTimeout": {
+          "type": "string",
+          "enum": [
+            "escalate",
+            "approve",
+            "reject",
+            "none"
+          ]
+        },
+        "escalatedTo": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "$ref": "./Slug.schema.json"
+          }
+        }
+      },
+      "required": [
+        "policyId",
+        "required",
+        "mode",
+        "reviewers",
+        "dueAt",
+        "onTimeout"
+      ]
+    },
+    "resolution": {
+      "$ref": "./Resolution.schema.json"
+    },
+    "metadata": {
+      "default": {},
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {}
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-]\\d{2}:\\d{2})))$"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-]\\d{2}:\\d{2})))$"
+    },
+    "rev": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    }
+  },
+  "required": [
+    "id",
+    "proposalId",
+    "kind",
+    "title",
+    "content",
+    "revision",
+    "producedBy",
+    "status",
+    "review",
+    "createdAt",
+    "updatedAt",
+    "rev"
+  ],
+  "x-arsenale-spec": "0.1.0"
+}

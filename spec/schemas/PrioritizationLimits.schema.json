@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "./PrioritizationLimits.schema.json",
+  "type": "object",
+  "properties": {
+    "rankQueue": {
+      "default": true,
+      "type": "boolean"
+    },
+    "setProposalPriority": {
+      "default": false,
+      "type": "boolean"
+    }
+  },
+  "x-arsenale-spec": "0.1.0"
+}

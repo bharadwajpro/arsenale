@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "./Role.schema.json",
+  "type": "object",
+  "properties": {
+    "personaId": {
+      "$ref": "./Slug.schema.json"
+    },
+    "responsibilities": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 500
+      }
+    },
+    "systems": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "personaId"
+  ],
+  "x-arsenale-spec": "0.1.0"
+}

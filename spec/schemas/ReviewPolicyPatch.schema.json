@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "./ReviewPolicyPatch.schema.json",
+  "type": "object",
+  "properties": {
+    "description": {
+      "type": "string"
+    },
+    "match": {
+      "type": "object",
+      "properties": {
+        "artifactKind": {
+          "type": "string"
+        },
+        "proposalKind": {
+          "type": "string"
+        },
+        "risk": {
+          "$ref": "./Risk.schema.json"
+        }
+      }
+    },
+    "review": {
+      "type": "string",
+      "enum": [
+        "required",
+        "none"
+      ]
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "single",
+        "any",
+        "all",
+        "quorum",
+        "sequential"
+      ]
+    },
+    "reviewers": {
+      "type": "array",
+      "items": {
+        "$ref": "./ReviewerGroup.schema.json"
+      }
+    },
+    "quorum": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "veto": {
+      "type": "boolean"
+    },
+    "slaHours": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "onTimeout": {
+      "type": "string",
+      "enum": [
+        "escalate",
+        "approve",
+        "reject",
+        "none"
+      ]
+    },
+    "rev": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    }
+  },
+  "required": [
+    "rev"
+  ],
+  "x-arsenale-spec": "0.1.0"
+}

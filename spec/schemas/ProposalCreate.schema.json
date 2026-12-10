@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "./ProposalCreate.schema.json",
+  "type": "object",
+  "properties": {
+    "kind": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_.-]{0,62}$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "body": {
+      "type": "string",
+      "maxLength": 200000
+    },
+    "systems": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "labels": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "parentId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "submit": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "kind",
+    "title"
+  ],
+  "x-arsenale-spec": "0.1.0"
+}

@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "./ArtifactContent.schema.json",
+  "anyOf": [
+    {
+      "type": "object",
+      "properties": {
+        "format": {
+          "type": "string",
+          "const": "markdown"
+        },
+        "body": {
+          "type": "string",
+          "maxLength": 200000
+        }
+      },
+      "required": [
+        "format",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "format": {
+          "type": "string",
+          "const": "text"
+        },
+        "body": {
+          "type": "string",
+          "maxLength": 200000
+        }
+      },
+      "required": [
+        "format",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "format": {
+          "type": "string",
+          "const": "json"
+        },
+        "body": {}
+      },
+      "required": [
+        "format",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "format": {
+          "type": "string",
+          "const": "link"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "mediaType": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "format",
+        "url"
+      ]
+    }
+  ],
+  "x-arsenale-spec": "0.1.0"
+}

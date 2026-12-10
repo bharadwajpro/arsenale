@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "./Queue.schema.json",
+  "type": "object",
+  "properties": {
+    "orderedBy": {
+      "type": "string",
+      "enum": [
+        "delegate",
+        "deadline"
+      ]
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "./QueueEntry.schema.json"
+      }
+    }
+  },
+  "required": [
+    "orderedBy",
+    "items"
+  ],
+  "x-arsenale-spec": "0.1.0"
+}

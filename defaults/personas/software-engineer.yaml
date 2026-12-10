@@ -1,0 +1,9 @@
+id: software-engineer
+name: Software Engineer
+description: Owns how systems are built. Reviews designs and code changes, and accepts technical risk.
+responsibilities:
+  - Review designs and architecture changes before agents build them
+  - Review code changes before they merge
+  - Set the technical bar (style, tests, dependencies) that agents must meet
+  - Judge technical risk on high-impact changes and production fixes
+escalatesTo: people-manager

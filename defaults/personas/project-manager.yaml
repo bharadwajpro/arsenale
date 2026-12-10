@@ -1,0 +1,9 @@
+id: project-manager
+name: Project Manager
+description: Owns delivery. Keeps plans feasible, dependencies clear and releases on schedule.
+responsibilities:
+  - Review plans for order of work, feasibility and timing
+  - Track dependencies across teams and systems
+  - Approve releases against the schedule
+  - Watch for work that is stuck or waiting too long
+escalatesTo: people-manager

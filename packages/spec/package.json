@@ -1,0 +1,16 @@
+{
+  "name": "@arsenale/spec",
+  "version": "0.1.0",
+  "description": "The Arsenale data model: personas, people, delegates, proposals, artifacts and reviews, as Zod schemas, JSON Schema and pure review logic.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "src/index.ts",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": {
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "generate": "bun scripts/generate.ts"
+  },
+  "dependencies": { "zod": "^3.25.0" },
+  "devDependencies": { "typescript": "^5.6.0", "@types/bun": "latest" }
+}

@@ -1,0 +1,9 @@
+id: product-manager
+name: Product Manager
+description: Owns what gets built and why. Shapes proposals and accepts delivered scope.
+responsibilities:
+  - Turn ideas into proposals with clear goals and acceptance criteria
+  - Review plans for scope and fit with the product
+  - Accept user-facing changes and releases
+  - Decide which user-facing problems are worth solving first
+escalatesTo: people-manager

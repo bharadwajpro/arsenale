@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "./DelegatePair.schema.json",
+  "type": "object",
+  "properties": {
+    "decision": {
+      "$ref": "./PersonDelegate.schema.json"
+    },
+    "prioritization": {
+      "$ref": "./PersonDelegate.schema.json"
+    }
+  },
+  "required": [
+    "decision",
+    "prioritization"
+  ],
+  "x-arsenale-spec": "0.1.0"
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "./DecisionLimits.schema.json",
+  "type": "object",
+  "properties": {
+    "maxRisk": {
+      "default": "low",
+      "$ref": "./Risk.schema.json"
+    },
+    "mayReject": {
+      "default": false,
+      "type": "boolean"
+    },
+    "minConfidence": {
+      "default": 0.8,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "artifactKinds": {
+      "default": null,
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "x-arsenale-spec": "0.1.0"
+}

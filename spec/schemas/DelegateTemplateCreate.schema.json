@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "./DelegateTemplateCreate.schema.json",
+  "anyOf": [
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "decision"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string"
+        },
+        "instructions": {
+          "type": "string",
+          "maxLength": 200000
+        },
+        "limits": {
+          "$ref": "./DecisionLimitsPatch.schema.json"
+        }
+      },
+      "required": [
+        "kind",
+        "name",
+        "instructions"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "prioritization"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string"
+        },
+        "instructions": {
+          "type": "string",
+          "maxLength": 200000
+        },
+        "limits": {
+          "$ref": "./PrioritizationLimitsPatch.schema.json"
+        }
+      },
+      "required": [
+        "kind",
+        "name",
+        "instructions"
+      ]
+    }
+  ],
+  "x-arsenale-spec": "0.1.0"
+}

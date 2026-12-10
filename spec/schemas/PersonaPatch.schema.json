@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "./PersonaPatch.schema.json",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "responsibilities": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 500
+      }
+    },
+    "escalatesTo": {
+      "anyOf": [
+        {
+          "$ref": "./Slug.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "delegateTemplates": {
+      "type": "object",
+      "properties": {
+        "decision": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "prioritization": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      }
+    },
+    "archived": {
+      "type": "boolean"
+    },
+    "rev": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    }
+  },
+  "required": [
+    "rev"
+  ],
+  "x-arsenale-spec": "0.1.0"
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "./ReviewCreate.schema.json",
+  "type": "object",
+  "properties": {
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "approve",
+        "reject"
+      ]
+    },
+    "comment": {
+      "type": "string",
+      "maxLength": 10000
+    },
+    "group": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "verdict"
+  ],
+  "x-arsenale-spec": "0.1.0"
+}

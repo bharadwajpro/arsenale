@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "./ProposalStatus.schema.json",
+  "type": "string",
+  "enum": [
+    "draft",
+    "open",
+    "in_progress",
+    "completed",
+    "withdrawn"
+  ],
+  "x-arsenale-spec": "0.1.0"
+}

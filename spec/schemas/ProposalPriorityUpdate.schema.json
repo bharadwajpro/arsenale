@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "./ProposalPriorityUpdate.schema.json",
+  "type": "object",
+  "properties": {
+    "level": {
+      "anyOf": [
+        {
+          "$ref": "./PriorityLevel.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "reason": {
+      "type": "string",
+      "maxLength": 1000
+    }
+  },
+  "required": [
+    "level"
+  ],
+  "x-arsenale-spec": "0.1.0"
+}

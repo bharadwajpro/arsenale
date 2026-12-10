@@ -1,0 +1,14 @@
+{
+  "name": "arsenale",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "start": "bun packages/server/src/main.ts",
+    "test": "bun test packages",
+    "typecheck": "bun run --filter '*' typecheck",
+    "schemas": "bun packages/spec/scripts/generate.ts"
+  },
+  "license": "Apache-2.0"
+}

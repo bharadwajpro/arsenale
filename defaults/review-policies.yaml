@@ -1,0 +1,63 @@
+# Review policies: who reviews which artifacts. The most specific `match` wins:
+# artifactKind outweighs proposalKind, which outweighs risk. The empty match is the fallback.
+#
+# reviewers: { type: persona, id } | { type: proposer } | { type: agent, id }
+# mode: single | any | all | quorum | sequential
+policies:
+  - id: fallback
+    description: Anything without a more specific policy goes back to the person who proposed it.
+    match: {}
+    mode: single
+    reviewers: [{ type: proposer }]
+    slaHours: 48
+    onTimeout: none
+
+  - id: research-report
+    description: Research and brainstorming come back to the proposer, who decides whether it answers the question.
+    match: { proposalKind: research }
+    mode: single
+    reviewers: [{ type: proposer }]
+    slaHours: 72
+    onTimeout: none
+
+  - id: note
+    description: Notes and progress updates are informational and need no review.
+    match: { artifactKind: note }
+    review: none
+
+  - id: plan
+    match: { artifactKind: plan }
+    mode: all
+    reviewers:
+      - { type: persona, id: product-manager }
+      - { type: persona, id: project-manager }
+    slaHours: 24
+
+  - id: design
+    match: { artifactKind: design }
+    mode: quorum
+    quorum: 1
+    reviewers: [{ type: persona, id: software-engineer }]
+    slaHours: 48
+
+  - id: design-high-risk
+    match: { artifactKind: design, risk: high }
+    mode: sequential
+    reviewers:
+      - { type: persona, id: software-engineer }
+      - { type: persona, id: product-manager }
+    slaHours: 72
+
+  - id: change
+    match: { artifactKind: change }
+    mode: single
+    reviewers: [{ type: persona, id: software-engineer }]
+    slaHours: 24
+
+  - id: release
+    match: { artifactKind: release }
+    mode: all
+    reviewers:
+      - { type: persona, id: product-manager }
+      - { type: persona, id: project-manager }
+    slaHours: 24

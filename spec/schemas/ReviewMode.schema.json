@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "./ReviewMode.schema.json",
+  "type": "string",
+  "enum": [
+    "single",
+    "any",
+    "all",
+    "quorum",
+    "sequential"
+  ],
+  "x-arsenale-spec": "0.1.0"
+}

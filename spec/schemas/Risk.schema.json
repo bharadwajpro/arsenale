@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "./Risk.schema.json",
+  "type": "string",
+  "enum": [
+    "low",
+    "medium",
+    "high"
+  ],
+  "x-arsenale-spec": "0.1.0"
+}
